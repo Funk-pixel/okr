@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мої завдання — To-Do</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="heading">
+      <div><p class="eyebrow">Планувальник</p><h1>Мої завдання</h1></div>
+      <div id="date" class="date"></div>
+    </header>
+    <section class="summary" aria-label="Статистика завдань">
+      <div><span>Усього</span><strong id="total">0</strong></div>
+      <div><span>Активні</span><strong id="active">0</strong></div>
+      <div><span>Виконані</span><strong id="done">0</strong></div>
+    </section>
+    <section class="panel">
+      <h2>Нове завдання</h2>
+      <form id="task-form">
+        <label class="task-field">Назва<input id="task-text" maxlength="160" placeholder="Що потрібно зробити?" required></label>
+        <label>Категорія<select id="task-category"><option>Навчання</option><option>Робота</option><option>Особисте</option><option>Інше</option></select></label>
+        <button class="primary" type="submit">+ Додати</button>
+      </form>
+      <p id="form-error" class="error" role="alert" hidden></p>
+    </section>
+    <section class="panel task-panel">
+      <div class="list-heading"><h2>Список завдань</h2><label class="filter-label">Категорія<select id="category-filter"><option value="all">Усі категорії</option><option>Навчання</option><option>Робота</option><option>Особисте</option><option>Інше</option></select></label></div>
+      <div class="filters" aria-label="Фільтр стану">
+        <button type="button" data-filter="all" aria-pressed="true">Усі</button>
+        <button type="button" data-filter="active" aria-pressed="false">Активні</button>
+        <button type="button" data-filter="done" aria-pressed="false">Виконані</button>
+      </div>
+      <ul id="task-list" aria-label="Завдання"></ul>
+      <div id="empty" class="empty"><span class="empty-icon" aria-hidden="true">✓</span><strong>Тут поки порожньо</strong><p id="empty-message">Додайте перше завдання, щоб почати.</p></div>
+    </section>
+    <p id="storage-message" class="storage" role="status">Завдання зберігаються у цьому браузері.</p>
+  </main>
+  <dialog id="edit-dialog" aria-labelledby="edit-title">
+    <form id="edit-form">
+      <h2 id="edit-title">Редагувати завдання</h2>
+      <label>Назва<input id="edit-text" maxlength="160" required></label>
+      <label>Категорія<select id="edit-category"><option>Навчання</option><option>Робота</option><option>Особисте</option><option>Інше</option></select></label>
+      <p id="edit-error" class="error" role="alert" hidden></p>
+      <div class="dialog-actions"><button type="button" id="cancel-edit">Скасувати</button><button class="primary" type="submit">Зберегти</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
